@@ -3,7 +3,7 @@
   "displayName": "SCons Nestly Navigator",
   "description": "Visualize nestly structures in SCons build files",
   "version": "0.1.0",
-  "publisher": "Patrick Vossler",
+  "publisher": "patrickvossler",
   "repository": {
     "type": "git",
     "url": "https://github.com/patrickvossler18/scons-nestly-navigator"
