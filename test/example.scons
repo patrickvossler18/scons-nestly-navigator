@@ -1,0 +1,28 @@
+from nestly import Nest
+from nestly.scons import SConsWrap
+import os
+
+env = Environment()
+nest = SConsWrap(Nest(), 'build', alias_environment=env)
+
+# First level: algorithms
+nest.add('algorithm', ['full', 'pam'])
+
+# Second level: input trees  
+nest.add('tree', glob('*.tre'))
+
+# Third level: number of clusters
+nest.add('k', [1, 2, 3])
+
+@nest.add_target()
+def run_clustering(env, c):
+    """Run clustering with parameters from control dict"""
+    cmd = "cluster --method {algorithm} --k {k} {tree}".format(**c)
+    return env.Command(
+        c['k'] + '.out',
+        c['tree'],
+        cmd
+    )
+
+# Aggregate results
+nest.pop('aggregate')

@@ -1,0 +1,42 @@
+from nestly import Nest
+from nestly.scons import SConsWrap
+import os
+
+env = Environment()
+nest = SConsWrap(Nest(), 'build', alias_environment=env)
+
+# Add some nest levels with different patterns
+nest.add('mode', ['debug', 'release'])
+
+nest.add_aggregate('results', list)
+
+nest.add('optimization',
+         ['O0', 'O1', 'O2', 'O3'],
+         label_func=lambda c: f"opt_{c}")
+
+# Conditional add
+nest.add('features', lambda c: ['basic', 'advanced'] if c['mode'] == 'debug' else ['basic'])
+
+@nest.add_target()
+def compile_program(env, c):
+    """Compile with optimization level"""
+    cmd = f"gcc -o program_{c['mode']} -{c['optimization']}"
+    return env.Command(
+        f"program_{c['mode']}.exe",
+        'main.c',
+        cmd
+    )
+
+@nest.add_target_with_env(localenv)
+def run_tests(env, outdir, c):
+    """Run tests for the compiled program"""
+    test_cmd = f"./run_tests.sh {c['mode']} {c['features']}"
+
+    return env.Command(
+        path_join(outdir, 'test_results.txt'),
+        c['compile_program'],
+        test_cmd
+    )
+
+# Aggregate at the end
+nest.pop('all_results')

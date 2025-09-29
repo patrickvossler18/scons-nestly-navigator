@@ -1,0 +1,118 @@
+{
+  "name": "scons-nestly-navigator",
+  "displayName": "SCons Nestly Navigator",
+  "description": "Visualize nestly structures in SCons build files",
+  "version": "0.1.0",
+  "publisher": "Patrick Vossler",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patrickvossler18/scons-nestly-navigator"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "workspaceContains:**/SConstruct",
+    "workspaceContains:**/SConscript",
+    "workspaceContains:**/sconscript",
+    "workspaceContains:**/*.scons"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "nestlyStructure",
+          "name": "Nestly Structure",
+          "icon": "$(layers)",
+          "contextualTitle": "SCons Nestly Structure"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "nestlyNavigator.refresh",
+        "title": "Refresh Nestly Structure",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "nestlyNavigator.expandAll",
+        "title": "Expand All Levels",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "nestlyNavigator.collapseAll",
+        "title": "Collapse All Levels",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "nestlyNavigator.parseFile",
+        "title": "Parse Current File for Nestly Structure",
+        "icon": "$(search)"
+      },
+      {
+        "command": "nestlyNavigator.openInWindow",
+        "title": "Open Nestly Structure in Window",
+        "icon": "$(window)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "nestlyNavigator.refresh",
+          "when": "view == nestlyStructure",
+          "group": "navigation"
+        },
+        {
+          "command": "nestlyNavigator.openInWindow",
+          "when": "view == nestlyStructure",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nestlyNavigator.parseFile",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SCons Nestly Navigator",
+      "properties": {
+        "nestlyNavigator.showVariableValues": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show variable values in tree"
+        },
+        "nestlyNavigator.maxDepth": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum nesting depth to display"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/testParser.js",
+    "test:both": "node ./out/test/testBothParsers.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.127",
+    "@types/vscode": "^1.85.0",
+    "tree-sitter-python": "^0.21.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "tree-sitter": "^0.21.1"
+  }
+}
